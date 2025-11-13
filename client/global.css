@@ -1,0 +1,256 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * AlphaEdge Theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+  */
+  :root {
+    /* Dark Mode - AlphaEdge Futuristic Fintech Theme */
+    --background: 213 43% 7%;
+    --foreground: 0 0% 100%;
+
+    --card: 213 43% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 213 43% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 141 100% 72%;
+    --primary-foreground: 213 43% 7%;
+
+    --secondary: 213 43% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 71%;
+    --muted-foreground: 0 0% 71%;
+
+    --accent: 141 100% 72%;
+    --accent-foreground: 213 43% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 43% 15%;
+    --input: 213 43% 12%;
+    --ring: 141 100% 72%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 213 43% 7%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 141 100% 72%;
+    --sidebar-primary-foreground: 213 43% 7%;
+    --sidebar-accent: 213 43% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 43% 15%;
+    --sidebar-ring: 141 100% 72%;
+
+    /* AlphaEdge Colors */
+    --neon-green: 141 100% 72%;
+  }
+
+  .dark {
+    /* Dark Mode - AlphaEdge Futuristic Fintech Theme */
+    --background: 213 43% 7%;
+    --foreground: 0 0% 100%;
+
+    --card: 213 43% 10%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 213 43% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 141 100% 72%;
+    --primary-foreground: 213 43% 7%;
+
+    --secondary: 213 43% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 71%;
+    --muted-foreground: 0 0% 71%;
+
+    --accent: 141 100% 72%;
+    --accent-foreground: 213 43% 7%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 43% 15%;
+    --input: 213 43% 12%;
+    --ring: 141 100% 72%;
+
+    --sidebar-background: 213 43% 7%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 141 100% 72%;
+    --sidebar-primary-foreground: 213 43% 7%;
+    --sidebar-accent: 213 43% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 43% 15%;
+    --sidebar-ring: 141 100% 72%;
+
+    /* AlphaEdge Colors */
+    --neon-green: 141 100% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: #0d1117;
+    color: #ffffff;
+    padding-top: 64px; /* reserve space for fixed navbar (h-16) */
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer utilities {
+  .glow-text {
+    @apply text-accent;
+    text-shadow: 0 0 30px rgba(111, 255, 155, 0.5);
+  }
+
+  .glow-button {
+    @apply bg-gradient-to-r from-accent to-accent/80 text-background hover:shadow-lg transition-all duration-300;
+    box-shadow: 0 0 20px rgba(111, 255, 155, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+  }
+
+  .glow-button:hover {
+    box-shadow: 0 0 40px rgba(111, 255, 155, 0.7), inset 0 0 20px rgba(255, 255, 255, 0.2);
+  }
+
+  .glow-blue {
+    box-shadow: 0 8px 30px rgba(59,130,246,0.12), 0 0 40px rgba(59,130,246,0.12);
+  }
+  .glow-blue:hover {
+    box-shadow: 0 12px 48px rgba(59,130,246,0.18), 0 0 60px rgba(59,130,246,0.18);
+  }
+
+  .glow-amber {
+    box-shadow: 0 8px 30px rgba(245,158,11,0.12), 0 0 40px rgba(245,158,11,0.08);
+  }
+  .glow-amber:hover {
+    box-shadow: 0 12px 48px rgba(245,158,11,0.18), 0 0 60px rgba(245,158,11,0.12);
+  }
+
+  .glow-purple {
+    box-shadow: 0 8px 30px rgba(124,58,237,0.12), 0 0 40px rgba(124,58,237,0.08);
+  }
+  .glow-purple:hover {
+    box-shadow: 0 12px 48px rgba(124,58,237,0.18), 0 0 60px rgba(124,58,237,0.12);
+  }
+
+  .glow-green {
+    box-shadow: 0 8px 30px rgba(111,255,155,0.12), 0 0 40px rgba(111,255,155,0.08);
+  }
+  .glow-green:hover {
+    box-shadow: 0 12px 48px rgba(111,255,155,0.18), 0 0 60px rgba(111,255,155,0.12);
+  }
+
+  .glow-outline {
+    box-shadow: 0 6px 24px rgba(111,255,155,0.08);
+  }
+
+  .section-gradient {
+    background: linear-gradient(135deg, rgba(111, 255, 155, 0.05) 0%, transparent 100%);
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(111, 255, 155, 0.3), 0 0 40px rgba(111, 255, 155, 0.1);
+  }
+
+  @keyframes pulse-slow {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  .animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+  .grid-pattern {
+    background-image: linear-gradient(rgba(111,255,155,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(111,255,155,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-color: #0d1117;
+  }
+
+  /* Scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Stagger animation helper */
+  .stagger-children > * {
+    animation: fade-in-up 0.6s ease-out backwards;
+  }
+
+  .stagger-children > :nth-child(1) { animation-delay: 0s; }
+  .stagger-children > :nth-child(2) { animation-delay: 0.1s; }
+  .stagger-children > :nth-child(3) { animation-delay: 0.2s; }
+  .stagger-children > :nth-child(4) { animation-delay: 0.3s; }
+  .stagger-children > :nth-child(5) { animation-delay: 0.4s; }
+  .stagger-children > :nth-child(6) { animation-delay: 0.5s; }
+}
+
+/* Light mode variables */
+.light {
+  --background: 0 0% 100%;
+  --foreground: 217 18% 7%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 217 18% 7%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 217 18% 7%;
+
+  --primary: 214 90% 56%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 90% 96%;
+  --secondary-foreground: 217 27% 48%;
+
+  --muted: 217 27% 48%;
+  --muted-foreground: 217 27% 48%;
+
+  --accent: 214 90% 56%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 210 80% 94%;
+  --input: 210 80% 94%;
+  --ring: 214 90% 56%;
+
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 217 18% 7%;
+  --sidebar-primary: 214 90% 56%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 210 80% 94%;
+  --sidebar-accent-foreground: 217 18% 7%;
+  --sidebar-border: 210 80% 94%;
+  --sidebar-ring: 214 90% 56%;
+
+  /* Preserve neon green variable for compatibility */
+  --neon-green: 141 100% 72%;
+}
